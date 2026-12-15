@@ -251,6 +251,26 @@ h3 {
   color: var(--secondary-color);
 }
 
+.final-score {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  background: rgba(255, 107, 53, 0.12);
+  color: var(--text-light);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.final-score span {
+  display: inline-block;
+  margin: 0 10px;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+
 /* ========== RESPONSIVE DESIGN ========== */
 @media (max-width: 768px) {
   body {
