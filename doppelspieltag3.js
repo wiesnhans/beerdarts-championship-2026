@@ -61,13 +61,14 @@ export async function ladeDoppelSpieltag3() {
   const rows = q(`
     SELECT 
       ms.xGameMpId AS gameId,
+      l.id AS legId,
+      l.siegerId AS legWinnerId,
       gs.spielerId,
       sp.name,
       m.siegerId,
+      m.bestOfLegs,
       SUM(gs.gesamtDarts) AS totalDarts,
-      SUM(gs.gesamtScore) AS totalScore,
-      ROUND(SUM(gs.gesamtScore)*3.0 / SUM(gs.gesamtDarts), 2) AS avg,
-      SUM(CASE WHEN gs.spielerId = l.siegerId THEN 1 ELSE 0 END) AS legsWon
+      SUM(gs.gesamtScore) AS totalScore
     FROM xGameSpieler gs
     JOIN xGameMpLeg l ON gs.legId = l.id
     JOIN xGameMpSet ms ON l.setId = ms.id
@@ -75,28 +76,125 @@ export async function ladeDoppelSpieltag3() {
     JOIN Spieler sp ON gs.spielerId = sp.id
     WHERE 1=1 ${spieltagFilter}
       AND gs.spielerId >= ${DOPPEL_MIN_ID}
-    GROUP BY ms.xGameMpId, gs.spielerId, sp.name, m.siegerId
-    ORDER BY ms.xGameMpId, gs.spielerId
+    GROUP BY ms.xGameMpId, ms.id, l.id, l.siegerId, gs.spielerId, sp.name, m.siegerId, m.bestOfLegs
+    ORDER BY m.created_at, ms.xGameMpId, ms.id, l.id, gs.spielerId
   `);
 
-  // ── Spiele gruppieren
-  const games = {};
+  // ── Spiele nach Leg gruppieren
+  const gamesById = new Map();
 
   rows.forEach(g => {
-    if (!games[g.gameId]) {
-      games[g.gameId] = { p1: null, p2: null, winner: null };
+    if (!gamesById.has(g.gameId)) {
+      gamesById.set(g.gameId, {
+        gameId: g.gameId,
+        bestOfLegs: Number(g.bestOfLegs),
+        players: {},
+        legs: []
+      });
     }
 
-    const game = games[g.gameId];
+    const game = gamesById.get(g.gameId);
+    game.players[g.spielerId] = {
+      spielerId: g.spielerId,
+      name: g.name
+    };
 
-    if (!game.p1) game.p1 = g;
-    else game.p2 = g;
-
-    // ✅ Gewinner setzen
-    if (g.spielerId === g.siegerId) {
-      game.winner = g;
+    let leg = game.legs[game.legs.length - 1];
+    if (!leg || leg.legId !== g.legId) {
+      leg = {
+        legId: g.legId,
+        winnerId: g.legWinnerId,
+        players: {}
+      };
+      game.legs.push(leg);
     }
+
+    leg.players[g.spielerId] = {
+      totalDarts: Number(g.totalDarts) || 0,
+      totalScore: Number(g.totalScore) || 0
+    };
   });
+
+  function createGame(game, legs) {
+    const sourcePlayers = game.players || {
+      [game.p1.spielerId]: game.p1,
+      [game.p2.spielerId]: game.p2
+    };
+    const playerIds = Object.keys(sourcePlayers).sort((a, b) => Number(a) - Number(b));
+    if (playerIds.length !== 2) return null;
+
+    const players = playerIds.map(id => ({
+      ...sourcePlayers[id],
+      totalDarts: 0,
+      totalScore: 0,
+      legsWon: 0,
+      avg: 0
+    }));
+
+    legs.forEach(leg => {
+      players.forEach(player => {
+        const legPlayer = leg.players[player.spielerId];
+        if (legPlayer) {
+          player.totalDarts += legPlayer.totalDarts;
+          player.totalScore += legPlayer.totalScore;
+        }
+        if (Number(leg.winnerId) === Number(player.spielerId)) {
+          player.legsWon++;
+        }
+      });
+    });
+
+    players.forEach(player => {
+      player.avg = player.totalDarts > 0
+        ? (player.totalScore * 3 / player.totalDarts).toFixed(2)
+        : "0.00";
+    });
+
+    return {
+      gameId: game.gameId,
+      bestOfLegs: game.bestOfLegs,
+      legs,
+      p1: players[0],
+      p2: players[1],
+      winner: players[0].legsWon > players[1].legsWon
+        ? players[0]
+        : players[1].legsWon > players[0].legsWon
+          ? players[1]
+          : null
+    };
+  }
+
+  const games = Array.from(gamesById.values(), game => createGame(game, game.legs))
+    .filter(Boolean);
+
+  // A mistaken best-of-three followed by a best-of-five is one match:
+  // continue the first score in leg order until a team reaches three.
+  const matchdayGames = [];
+  for (let i = 0; i < games.length; i++) {
+    const first = games[i];
+    const next = games[i + 1];
+    const samePlayers = next &&
+      [first.p1.spielerId, first.p2.spielerId].sort().join(",") ===
+      [next.p1.spielerId, next.p2.spielerId].sort().join(",");
+
+    if (first.bestOfLegs === 3 && next && next.bestOfLegs === 5 && samePlayers) {
+      const legs = [...first.legs];
+      let p1Legs = first.p1.legsWon;
+      let p2Legs = first.p2.legsWon;
+
+      for (const leg of next.legs) {
+        legs.push(leg);
+        if (Number(leg.winnerId) === Number(first.p1.spielerId)) p1Legs++;
+        if (Number(leg.winnerId) === Number(first.p2.spielerId)) p2Legs++;
+        if (p1Legs === 3 || p2Legs === 3) break;
+      }
+
+      matchdayGames.push(createGame(first, legs));
+      i++;
+    } else {
+      matchdayGames.push(first);
+    }
+  }
 
   // ── Tabelle füllen (nur wenn Seite vorhanden)
   const table = document.getElementById("doppelSpieleBody3");
@@ -104,15 +202,7 @@ export async function ladeDoppelSpieltag3() {
   if (table) {
     table.innerHTML = "";
 
-    Object.values(games).forEach(g => {
-      if (!g.p1 || !g.p2) return;
-
-      // Sicherheitscheck
-      if (
-        g.p1.spielerId < DOPPEL_MIN_ID ||
-        g.p2.spielerId < DOPPEL_MIN_ID
-      ) return;
-
+    matchdayGames.forEach(g => {
       const tr = document.createElement("tr");
 
       tr.innerHTML = `
@@ -133,10 +223,10 @@ export async function ladeDoppelSpieltag3() {
     });
   }
 
-  console.log("Doppelspiele geladen:", Object.values(games).length);
+  console.log("Doppelspiele geladen:", matchdayGames.length);
 
   // ✅ WICHTIG: für Gesamtstand zurückgeben
-  return Object.values(games);
+  return matchdayGames;
 }
 
 
