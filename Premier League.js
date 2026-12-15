@@ -32,6 +32,75 @@ const ARCHIV_SPIELTAGE = [
   { nr: 8, datum: SPIELTAG_DATUM[8], db: 2 }
 ];
 
+const CSV_FALLBACKS = {
+  3: {
+    players: {
+      Hase4: {
+        darts: [304, 296], averages: [33.27, 38.37], overallAverage: 35.79,
+        doubleAttempts: [57, 23], highscores: [121, 102], checkouts: [38, 58],
+        bestLegs: [34, 24]
+      },
+      Herminator9247: {
+        darts: [304, 302], averages: [32.77, 34.80], overallAverage: 33.78,
+        doubleAttempts: [62, 66], highscores: [140, 140], checkouts: [26, 20],
+        bestLegs: [33, 29]
+      },
+      Wiesnhans60: {
+        darts: [255, 300], averages: [35.24, 38.07], overallAverage: 36.77,
+        doubleAttempts: [55, 44], highscores: [120, 120], checkouts: [34, 80],
+        bestLegs: [29, 29]
+      },
+      Juju1337: {
+        darts: [254, 296], averages: [31.93, 32.68], overallAverage: 32.33,
+        doubleAttempts: [42, 29], highscores: [98, 100], checkouts: [40, 40],
+        bestLegs: [38, 49]
+      }
+    },
+    matches: [
+      { p1: "Herminator9247", p2: "Hase4", legs: [3, 4], bestOfLegs: 7, statsIndex: 0 },
+      { p1: "Wiesnhans60", p2: "Juju1337", legs: [4, 2], bestOfLegs: 7, statsIndex: 0 },
+      { p1: "Herminator9247", p2: "Juju1337", legs: [5, 2], bestOfLegs: 9, statsIndex: 1 },
+      { p1: "Hase4", p2: "Wiesnhans60", legs: [2, 6], bestOfLegs: 11, statsIndex: 1 }
+    ]
+  },
+  7: {
+    players: {
+      Hase4: {
+        darts: [307, 387], averages: [28.93, 36.80], overallAverage: 33.32,
+        doubleAttempts: [70, 63], highscores: [133, 133], checkouts: [39, 61],
+        bestLegs: [29, 33]
+      },
+      Herminator9247: {
+        darts: [197, 170], averages: [44.33, 44.21], overallAverage: 44.27,
+        doubleAttempts: [19, 32], highscores: [118, 140], checkouts: [40, 24],
+        bestLegs: [31, 24]
+      },
+      Wiesnhans60: {
+        darts: [198, 388], averages: [44.71, 38.42], overallAverage: 40.55,
+        doubleAttempts: [34, 80], highscores: [136, 135], checkouts: [40, 20],
+        bestLegs: [31, 34]
+      },
+      Juju1337: {
+        darts: [306, 168], averages: [28.01, 38.73], overallAverage: 31.81,
+        doubleAttempts: [73, 11], highscores: [120, 125], checkouts: [53, 0],
+        bestLegs: [38, 0]
+      }
+    },
+    matches: [
+      { p1: "Wiesnhans60", p2: "Herminator9247", legs: [4, 2], bestOfLegs: 7, statsIndex: 0 },
+      { p1: "Hase4", p2: "Juju1337", legs: [4, 2], bestOfLegs: 7, statsIndex: 0 },
+      { p1: "Herminator9247", p2: "Juju1337", legs: [5, 0], bestOfLegs: 9, statsIndex: 1 },
+      { p1: "Wiesnhans60", p2: "Hase4", legs: [6, 4], bestOfLegs: 11, statsIndex: 1 }
+    ]
+  }
+};
+
+const PLACEMENT_POINTS = { 1: 25, 2: 15, 3: 8, 4: 3 };
+const LEG_DART_BONUS_POINTS = {
+  9: 18, 10: 10, 11: 9, 12: 8, 13: 7,
+  14: 6, 15: 5, 16: 4, 17: 3, 18: 2
+};
+
 // sql.js nur einmal initialisieren
 const SQL_READY = initSqlJs({
   locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${f}`
@@ -110,6 +179,16 @@ function getGamesForDate(db, date) {
 
   const start = `${date} 00:00:00`;
 
+  const legDartCountColumns = Object.keys(LEG_DART_BONUS_POINTS)
+    .map(darts => `
+      SUM(
+        CASE WHEN gs.spielerId = l.siegerId
+          AND gs.gesamtDarts = ${darts}
+        THEN 1 ELSE 0 END
+      ) AS legs${darts}D
+    `)
+    .join(",");
+
   const rows = loadSqlRows(db, `
     SELECT
       ms.xGameMpId AS gameId,
@@ -132,10 +211,29 @@ function getGamesForDate(db, date) {
         THEN 1 ELSE 0 END
       ) AS legsWon,
 
+      MIN(
+        CASE WHEN gs.spielerId = l.siegerId
+        THEN gs.gesamtDarts END
+      ) AS bestLeg,
+
+      ${legDartCountColumns},
+
       COUNT(DISTINCT l.id) AS legsPlayed,
 
       SUM(COALESCE(auf.dartsOnDouble, 0))
         AS doppelVersuche,
+
+      SUM(COALESCE(auf.score180Count, 0))
+        AS score180Count,
+
+      SUM(COALESCE(auf.score171To177Count, 0))
+        AS score171To177Count,
+
+      SUM(COALESCE(auf.highCheckoutCount, 0))
+        AS highCheckoutCount,
+
+      SUM(COALESCE(auf.bullFinishCount, 0))
+        AS bullFinishCount,
 
       MAX(COALESCE(auf.highscore, 0))
         AS highscore,
@@ -153,6 +251,16 @@ function getGamesForDate(db, date) {
       SELECT
         entityId,
         SUM(dartsOnDouble) AS dartsOnDouble,
+        SUM(CASE WHEN score = 180 THEN 1 ELSE 0 END)
+          AS score180Count,
+        SUM(CASE WHEN score BETWEEN 171 AND 177 THEN 1 ELSE 0 END)
+          AS score171To177Count,
+        SUM(CASE WHEN checkout = 1 AND score >= 100 THEN 1 ELSE 0 END)
+          AS highCheckoutCount,
+        SUM(
+          CASE WHEN checkout = 1 AND score = 50 AND darts = 1
+          THEN 1 ELSE 0 END
+        ) AS bullFinishCount,
         MAX(score) AS highscore,
         MAX(
           CASE WHEN checkout = 1
@@ -185,6 +293,17 @@ function getGamesForDate(db, date) {
     row.siegerId = Number(row.siegerId);
     row.bestOfLegs = Number(row.bestOfLegs) || 0;
     row.legsWon = Number(row.legsWon) || 0;
+    row.bestLeg = Number(row.bestLeg) || 0;
+    row.score180Count = Number(row.score180Count) || 0;
+    row.score171To177Count = Number(row.score171To177Count) || 0;
+    row.highCheckoutCount = Number(row.highCheckoutCount) || 0;
+    row.bullFinishCount = Number(row.bullFinishCount) || 0;
+    row.legDartCounts = Object.fromEntries(
+      Object.keys(LEG_DART_BONUS_POINTS).map(darts => [
+        darts,
+        Number(row[`legs${darts}D`]) || 0
+      ])
+    );
     row.legsPlayed = Number(row.legsPlayed) || 0;
     row.totalDarts = Number(row.totalDarts) || 0;
     row.totalScore = Number(row.totalScore) || 0;
@@ -227,15 +346,33 @@ function getGamesForDate(db, date) {
 function classifyGames(games, spieltagNr) {
   const letzterSpieltag = spieltagNr === 8;
 
-  const halbfinale = games.filter(g =>
-    letzterSpieltag
-      ? g.bestOfLegs === 9
-      : g.bestOfLegs === 7
-  );
+  let halbfinale;
+  let platz3;
+  if (letzterSpieltag) {
+    const bestOfNineGames = games.filter(g => g.bestOfLegs === 9);
+    const loserId = game => {
+      if (!game.winner) return null;
+      return game.p1.spielerId === game.winner.spielerId
+        ? game.p2.spielerId
+        : game.p1.spielerId;
+    };
+    const platz3Game = bestOfNineGames.find(candidate => {
+      const semifinalLosers = bestOfNineGames
+        .filter(game => game !== candidate)
+        .map(loserId);
 
-  const platz3 = games.filter(g =>
-    g.bestOfLegs === 9
-  );
+      return semifinalLosers.length === 2 &&
+        semifinalLosers.every(id => id !== null) &&
+        [candidate.p1.spielerId, candidate.p2.spielerId]
+          .every(id => semifinalLosers.includes(id));
+    });
+
+    halbfinale = bestOfNineGames.filter(game => game !== platz3Game);
+    platz3 = platz3Game ? [platz3Game] : [];
+  } else {
+    halbfinale = games.filter(g => g.bestOfLegs === 7);
+    platz3 = games.filter(g => g.bestOfLegs === 9);
+  }
 
   const finale = games.filter(g =>
     g.bestOfLegs === (letzterSpieltag ? 13 : 11)
@@ -246,6 +383,27 @@ function classifyGames(games, spieltagNr) {
 
 function scoreText(game) {
   return `${game.p1.legsWon} : ${game.p2.legsWon}`;
+}
+
+function getEventBonusPoints(player) {
+  let points =
+    (Number(player.score180Count) || 0) * 3 +
+    (Number(player.score171To177Count) || 0) * 2 +
+    (Number(player.highCheckoutCount) || 0) * 3 +
+    (Number(player.bullFinishCount) || 0) * 2;
+
+  Object.entries(LEG_DART_BONUS_POINTS).forEach(([darts, bonus]) => {
+    points += (player.legDartCounts?.[darts] || 0) * bonus;
+  });
+
+  return points;
+}
+
+function getAverageBonusPoints(avg) {
+  if (avg >= 60) return 5;
+  if (avg >= 55) return 3;
+  if (avg >= 50) return 2;
+  return 0;
 }
 
 function renderMatchTable(games, title) {
@@ -333,8 +491,10 @@ function buildStats(games, spieltagNr) {
           losses: 0,
           legsFor: 0,
           legsAgainst: 0,
+          bestLeg: 0,
           totalScore: 0,
           totalDarts: 0,
+          eventBonusPoints: 0,
           highscore: 0,
           checkout: 0,
           doppelVersuche: 0,
@@ -359,10 +519,16 @@ function buildStats(games, spieltagNr) {
         player.legsPlayed - player.legsWon
       );
 
+      if (player.bestLeg > 0 &&
+          (!s.bestLeg || player.bestLeg < s.bestLeg)) {
+        s.bestLeg = player.bestLeg;
+      }
+
       s.doppelVersuche += Number(player.doppelVersuche) || 0;
 s.doppelTreffer += Number(player.legsWon) || 0;
       s.totalScore += player.totalScore;
       s.totalDarts += player.totalDarts;
+      s.eventBonusPoints += getEventBonusPoints(player);
       s.highscore = Math.max(s.highscore, player.highscore);
       s.checkout = Math.max(s.checkout, player.highestcheckout);
       
@@ -401,7 +567,7 @@ function renderStatsTable(games,spieltagNr) {
             <th>Pl.</th><th>Spieler</th><th>Spiele</th>
             <th>Siege</th><th>Niederlagen</th>
             <th>Legs +</th><th>Legs −</th>
-            <th>Leg-Diff.</th><th>3-Dart-Avg.</th>
+            <th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th>
             <th>Doppelversuche</th>
 <th>Doppelquote</th>
             <th>Highscore</th><th>High Checkout</th>
@@ -418,6 +584,7 @@ function renderStatsTable(games,spieltagNr) {
               <td>${s.legsFor}</td>
               <td>${s.legsAgainst}</td>
               <td>${s.legDiff}</td>
+              <td>${s.bestLeg || "–"}</td>
               <td>${s.avg.toFixed(2)}</td>
               <td>${s.doppelVersuche}</td>
 <td>${s.doppelQuote.toFixed(1)} %</td>
@@ -449,18 +616,24 @@ function renderSpieltag(config, games) {
 
   return `
     <section class="spieltag" id="spieltag-${config.nr}">
-      <h2>Spieltag ${config.nr}</h2>
+      <h2>${config.nr === 8 ? "Finals" : `Spieltag ${config.nr}`}</h2>
 
       <p class="datum">
         ${formatDate(config.datum)} · ${games.length} Spiele
-        · Datenbank ${config.db}
+        · ${config.sourceLabel || `Datenbank ${config.db}`}
       </p>
 
       ${warn}
 
-      ${renderMatchTable(parts.halbfinale, "Halbfinale – Best of 7")}
-${renderMatchTable(parts.platz3, "Spiel um Platz 3")}
-${renderMatchTable(parts.finale, "Finale – Best of 11")}
+      ${renderMatchTable(
+        parts.halbfinale,
+        `Halbfinale – Best of ${config.nr === 8 ? 9 : 7}`
+      )}
+      ${renderMatchTable(parts.platz3, "Spiel um Platz 3 – Best of 9")}
+      ${renderMatchTable(
+        parts.finale,
+        `Finale – Best of ${config.nr === 8 ? 13 : 11}`
+      )}
 
      ${renderStatsTable([
   ...parts.halbfinale,
@@ -469,6 +642,240 @@ ${renderMatchTable(parts.finale, "Finale – Best of 11")}
 ], config.nr)}
 
      
+    </section>
+  `;
+}
+
+function getCsvFallbackGames(spieltagNr, date) {
+  const fallback = CSV_FALLBACKS[spieltagNr];
+  if (!fallback) return null;
+
+  const playerIds = new Map(
+    Object.keys(fallback.players).map((name, index) => [name, index + 1])
+  );
+  const makePlayer = (name, statsIndex, legsWon, legsPlayed) => {
+    const stats = fallback.players[name];
+    const totalDarts = stats.darts[0] + stats.darts[1];
+    const overallScore = Math.round(stats.overallAverage * totalDarts / 3);
+    const firstGameScore = Math.round(stats.averages[0] * stats.darts[0] / 3);
+
+    return {
+      spielerId: playerIds.get(name),
+      name,
+      legsWon,
+      legsPlayed,
+      totalDarts: stats.darts[statsIndex],
+      totalScore: statsIndex === 0 ? firstGameScore : overallScore - firstGameScore,
+      avg: stats.averages[statsIndex],
+      doppelVersuche: stats.doubleAttempts[statsIndex],
+      highscore: stats.highscores[statsIndex],
+      highestcheckout: stats.checkouts[statsIndex],
+      bestLeg: stats.bestLegs[statsIndex],
+      score180Count: 0,
+      score171To177Count: 0,
+      highCheckoutCount: 0,
+      bullFinishCount: 0,
+      legDartCounts: {}
+    };
+  };
+
+  return fallback.matches.map((match, index) => {
+    const [p1Legs, p2Legs] = match.legs;
+    const legsPlayed = p1Legs + p2Legs;
+    const p1 = makePlayer(match.p1, match.statsIndex, p1Legs, legsPlayed);
+    const p2 = makePlayer(match.p2, match.statsIndex, p2Legs, legsPlayed);
+    const winner = p1Legs > p2Legs ? p1 : p2;
+
+    return {
+      id: `csv-${spieltagNr}-${index + 1}`,
+      createdAt: `${date} 00:00:00`,
+      bestOfLegs: match.bestOfLegs,
+      p1,
+      p2,
+      winnerId: winner.spielerId,
+      winner
+    };
+  });
+}
+
+function renderFinalTable(matchdays) {
+  const finalDay = matchdays.find(({ config }) => config.nr === 8);
+  if (!finalDay) return "";
+
+  const finalStats = buildStats(finalDay.games, 8);
+  if (finalStats.length !== 4 || finalStats.some(player => player.platz > 4)) {
+    return `
+      <section class="spieltag" id="endtable">
+        <h2>Endtabelle</h2>
+        <p class="empty">Die Finalplatzierungen aus den Finals sind unvollständig.</p>
+      </section>
+    `;
+  }
+
+  const finalPlaceByName = new Map(
+    finalStats.map(player => [player.name, player.platz])
+  );
+  const seasonPlayers = new Map();
+  const seasonDays = matchdays.filter(({ config }) => config.nr >= 1 && config.nr <= 7);
+
+  seasonDays.forEach(({ config, games }) => {
+    buildStats(games, config.nr).forEach(player => {
+      if (!seasonPlayers.has(player.name)) {
+        seasonPlayers.set(player.name, {
+          name: player.name,
+          points: 0,
+          totalScore: 0,
+          totalDarts: 0,
+          legsFor: 0,
+          legsAgainst: 0,
+          doppelVersuche: 0,
+          doppelTreffer: 0,
+          highscore: 0,
+          checkout: 0,
+          bestLeg: 0
+        });
+      }
+
+      const seasonPlayer = seasonPlayers.get(player.name);
+      seasonPlayer.points += PLACEMENT_POINTS[player.platz] || 0;
+      seasonPlayer.points += getAverageBonusPoints(player.avg);
+      if (config.sourceLabel !== "CSV") {
+        seasonPlayer.points += player.eventBonusPoints;
+      }
+      seasonPlayer.totalScore += player.totalScore;
+      seasonPlayer.totalDarts += player.totalDarts;
+      seasonPlayer.legsFor += player.legsFor;
+      seasonPlayer.legsAgainst += player.legsAgainst;
+      seasonPlayer.doppelVersuche += player.doppelVersuche;
+      seasonPlayer.doppelTreffer += player.doppelTreffer;
+      seasonPlayer.highscore = Math.max(seasonPlayer.highscore, player.highscore);
+      seasonPlayer.checkout = Math.max(seasonPlayer.checkout, player.checkout);
+      if (player.bestLeg > 0 &&
+          (!seasonPlayer.bestLeg || player.bestLeg < seasonPlayer.bestLeg)) {
+        seasonPlayer.bestLeg = player.bestLeg;
+      }
+    });
+  });
+
+  const standings = Array.from(seasonPlayers.values())
+    .map(player => ({
+      ...player,
+      finalPlace: finalPlaceByName.get(player.name) || 99,
+      avg: player.totalDarts
+        ? player.totalScore * 3 / player.totalDarts
+        : 0,
+      doppelQuote: player.doppelVersuche
+        ? player.doppelTreffer / player.doppelVersuche * 100
+        : 0
+    }))
+    .sort((a, b) => b.points - a.points || a.finalPlace - b.finalPlace);
+
+  const csvDays = seasonDays
+    .filter(({ config }) => config.sourceLabel === "CSV")
+    .map(({ config }) => config.nr);
+  const missingBonusNote = csvDays.length
+    ? `Punkte vorläufig: Event-Boni für Spieltag ${csvDays.join(" und ")} sind mangels Einzeldaten nicht enthalten.`
+    : "";
+
+  return `
+    <section class="spieltag" id="endtable">
+      <h2>Endtabelle</h2>
+      <p class="datum">Statistiken und Punkte aus Spieltag 1–7; Endplatzierung nach den Finals.</p>
+      ${missingBonusNote ? `<p class="muted">${escapeHtml(missingBonusNote)}</p>` : ""}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Endplatz</th><th>Spieler</th><th>Gesamtpunkte</th>
+              <th>AVG</th><th>Legs +</th><th>Legs −</th>
+              <th>Doppelquote</th><th>High Checkout</th>
+              <th>Highscore</th><th>Best Leg</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${standings.map(player => `
+              <tr>
+                <td>${player.finalPlace === 99 ? "–" : player.finalPlace}</td>
+                <td>${escapeHtml(player.name)}</td>
+                <td>${player.points}</td>
+                <td>${player.avg.toFixed(2)}</td>
+                <td>${player.legsFor}</td>
+                <td>${player.legsAgainst}</td>
+                <td>${player.doppelQuote.toFixed(1)} %</td>
+                <td>${player.checkout}</td>
+                <td>${player.highscore}</td>
+                <td>${player.bestLeg || "–"}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function renderHeadToHead(matchdays) {
+  const players = new Set();
+  const wins = new Map();
+
+  matchdays.forEach(({ config, games }) => {
+    const parts = classifyGames(games, config.nr);
+    const tournamentGames = [
+      ...parts.halbfinale,
+      ...parts.platz3,
+      ...parts.finale
+    ];
+
+    tournamentGames.forEach(game => {
+      if (!game.winner || !game.p1 || !game.p2) return;
+
+      const winner = game.winner.name;
+      const loser = game.p1.name === winner ? game.p2.name : game.p1.name;
+      players.add(winner);
+      players.add(loser);
+
+      if (!wins.has(winner)) wins.set(winner, new Map());
+      const opponentWins = wins.get(winner);
+      opponentWins.set(loser, (opponentWins.get(loser) || 0) + 1);
+    });
+  });
+
+  const sortedPlayers = Array.from(players).sort((a, b) => a.localeCompare(b));
+  if (sortedPlayers.length < 2) {
+    return `
+      <section class="spieltag" id="head-to-head">
+        <h2>Head-to-Head</h2>
+        <p class="empty">Keine direkten Spielergebnisse vorhanden.</p>
+      </section>
+    `;
+  }
+
+  return `
+    <section class="spieltag" id="head-to-head">
+      <h2>Head-to-Head</h2>
+      <p class="datum">Siege aus Spieltag 1–7 und den Finals; Zelle: Zeilenspieler : Spaltenspieler.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Spieler</th>
+              ${sortedPlayers.map(name => `<th scope="col">${escapeHtml(name)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${sortedPlayers.map(name => `
+              <tr>
+                <th scope="row">${escapeHtml(name)}</th>
+                ${sortedPlayers.map(opponent => `
+                  <td>${name === opponent
+                    ? "–"
+                    : `${wins.get(name)?.get(opponent) || 0}:${wins.get(opponent)?.get(name) || 0}`}</td>
+                `).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
     </section>
   `;
 }
@@ -487,14 +894,26 @@ async function main() {
 
   try {
     const results = [];
+    const matchdays = [];
 
     for (const config of ARCHIV_SPIELTAGE) {
       const db = await loadDatabase(config.db);
-      const games = getGamesForDate(db, config.datum);
+      let games = getGamesForDate(db, config.datum);
+      let renderConfig = config;
 
-      results.push(renderSpieltag(config, games));
+      if (games.length === 0 && CSV_FALLBACKS[config.nr]) {
+        games = getCsvFallbackGames(config.nr, config.datum);
+        renderConfig = { ...config, sourceLabel: "CSV" };
+      }
+
+      matchdays.push({ config: renderConfig, games });
+      if (config.nr === 8) {
+        results.push(renderFinalTable(matchdays));
+      }
+      results.push(renderSpieltag(renderConfig, games));
     }
 
+    results.push(renderHeadToHead(matchdays));
     archivEl.innerHTML = results.join("\n");
 
     const found = ARCHIV_SPIELTAGE.filter(config => {
