@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northern Munich Darts Tournament 24/25</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="nav"></div>
+  <main>
+    <h1>Northern Munich Darts Tournament (NMDT) 24/25</h1>
+    <p>Alle Ergebnisse der acht Spieltage mit Spieltagsstatistiken.</p>
+    <p class="muted">
+      Jeder Spieltag umfasst sechs Round-Robin-Spiele; alle Partien sind Best of 5 Legs.
+      Die Datenbank wurde auf passende Spiele geprüft. Für Spieltage 1, 3, 5 und 8
+      stimmen sechs Best-of-5-Partien jeweils mit CSV-Ergebnis und Spielern überein;
+      ihre Statistiken sind aus der Datenbank. Die übrigen Spieltage beruhen auf der CSV.
+      AVG = 3-Dart-Average, CO = Checkout-Treffer/Versuche (Quote), HS = Highscore,
+      BL = Best Leg. Wo CSV-Daten keine verlässliche Gesamtstatistik erlauben, steht „–“.
+    </p>
+
+    <section class="spieltag" id="gesamtstand">
+      <h2>Gesamttabelle – alle 8 Spieltage</h2>
+      <p class="datum">Sortierung nach Siegen, dann Legdifferenz. Gespielt: 24 Partien pro Spieler.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platz</th><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>Ø 3-Dart-Avg.</th><th>CO Treffer / Versuche</th><th>CO-Quote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Wiesnhans60</td><td>24</td><td>15 / 9</td><td>55 / 44</td><td>11</td><td>22</td><td>42,16</td><td>52 / 389</td><td>13,4 %</td><td>160</td><td>82</td></tr>
+            <tr><td>2</td><td>Hase4</td><td>24</td><td>12 / 12</td><td>48 / 46</td><td>2</td><td>25</td><td>38,16</td><td>44 / 523</td><td>8,4 %</td><td>153</td><td>68</td></tr>
+            <tr><td>3</td><td>Herminator9247</td><td>24</td><td>11 / 13</td><td>44 / 46</td><td>-2</td><td>22</td><td>40,12</td><td>44 / 430</td><td>10,2 %</td><td>152</td><td>50</td></tr>
+            <tr><td>4</td><td>Juju1337</td><td>24</td><td>10 / 14</td><td>41 / 52</td><td>-11</td><td>22</td><td>35,52</td><td>31 / 337</td><td>9,2 %</td><td>140</td><td>54</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Ø 3-Dart-Avg. ist der ungewichtete Mittelwert der 24 Match-AVGs. CO-Treffer und Quote sind Näherungswerte aus den gerundeten Tagesquoten; nicht ausgewiesene Checkout-Daten sind nicht enthalten.</p>
+    </section>
+
+    <section class="spieltag" id="head-to-head">
+      <h2>Head-to-Head</h2>
+      <p class="datum">Siege aus Spieltag 1–8; Zelle: Zeilenspieler : Spaltenspieler.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Spieler</th>
+              <th scope="col">Hase4</th>
+              <th scope="col">Herminator9247</th>
+              <th scope="col">Juju1337</th>
+              <th scope="col">Wiesnhans60</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Hase4</th><td>–</td><td>5:3</td><td>2:6</td><td>5:3</td></tr>
+            <tr><th scope="row">Herminator9247</th><td>3:5</td><td>–</td><td>6:2</td><td>2:6</td></tr>
+            <tr><th scope="row">Juju1337</th><td>6:2</td><td>2:6</td><td>–</td><td>2:6</td></tr>
+            <tr><th scope="row">Wiesnhans60</th><td>3:5</td><td>6:2</td><td>6:2</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 1 – 24.11.2024</h2>
+      <p class="datum">Kriemhilden Palace · Best of 5 Legs · Datenbank: 6 passende Spiele</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 41,67<br>CO 1/17 (5,9%)<br>HS 140 · BL 41</td><td class="score">1 : 3<br><small>DB 20:07</small></td><td>AVG 42,59<br>CO 3/7 (42,9%)<br>HS 124 · BL 31</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 36,36<br>CO 3/17 (17,6%)<br>HS 86 · BL 38</td><td class="score">3 : 0<br><small>DB 20:29</small></td><td>AVG 34,43<br>CO 0/16 (0%)<br>HS 100 · BL –</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 36,85<br>CO 3/42 (7,1%)<br>HS 125 · BL 30</td><td class="score">3 : 2<br><small>DB 20:58</small></td><td>AVG 32,98<br>CO 2/8 (25%)<br>HS 132 · BL 34</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 41,87<br>CO 1/4 (25%)<br>HS 83 · BL 34</td><td class="score">1 : 3<br><small>DB 21:21</small></td><td>AVG 48,5<br>CO 3/6 (50%)<br>HS 121 · BL 23</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 26,37<br>CO 3/51 (5,9%)<br>HS 119 · BL 37</td><td class="score">3 : 0<br><small>DB 21:47</small></td><td>AVG 25,76<br>CO 0/48 (0%)<br>HS 124 · BL –</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 45,09<br>CO 2/23 (8,7%)<br>HS 140 · BL 23</td><td class="score">2 : 3<br><small>DB 22:15</small></td><td>AVG 43,95<br>CO 3/23 (13%)<br>HS 140 · BL 22</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Herminator9247</td><td>3</td><td>3 / 0</td><td>9 / 3</td><td>6</td><td>22</td><td>42,96</td><td>46</td><td>19,6 %</td><td>140</td><td>40</td></tr>
+            <tr><td>Juju1337</td><td>3</td><td>1 / 2</td><td>5 / 6</td><td>-1</td><td>34</td><td>31,07</td><td>75</td><td>6,7 %</td><td>132</td><td>40</td></tr>
+            <tr><td>Wiesnhans60</td><td>3</td><td>1 / 2</td><td>6 / 8</td><td>-2</td><td>23</td><td>40,84</td><td>82</td><td>7,3 %</td><td>140</td><td>40</td></tr>
+            <tr><td>Hase4</td><td>3</td><td>1 / 2</td><td>4 / 7</td><td>-3</td><td>31</td><td>35,58</td><td>59</td><td>6,8 %</td><td>124</td><td>35</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 2 – 10.01.2025</h2>
+      <p class="datum">Agip Taverne · Best of 5 Legs · Kein passender Datenbankdatensatz</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 56,39<br>CO 3/6 (50%)<br>HS 125 · BL 25</td><td>3 : 0</td><td>AVG 44,26<br>CO – (–)<br>HS 95 · BL –</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 42,14<br>CO 3/6 (50%)<br>HS 125 · BL 31</td><td>3 : 0</td><td>AVG 34,97<br>CO – (–)<br>HS 61 · BL –</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 34,7<br>CO 0/9 (0%)<br>HS 87 · BL –</td><td>0 : 3</td><td>AVG 39,21<br>CO 3/14 (21,42%)<br>HS 100 · BL 36</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 30,31<br>CO 3/48 (6,25%)<br>HS 95 · BL 38</td><td>3 : 1</td><td>AVG 29,74<br>CO 1/41 (2,44%)<br>HS 100 · BL 50</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 31,41<br>CO 3/42 (7,14%)<br>HS 100 · BL 34</td><td>3 : 1</td><td>AVG 30,69<br>CO 1/50 (2%)<br>HS 114 · BL 48</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 39,26<br>CO 3/25 (12%)<br>HS 100 · BL 32</td><td>3 : 1</td><td>AVG 36,22<br>CO 1/16 (6,25%)<br>HS 100 · BL 42</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Juju1337</td><td>3</td><td>2 / 1</td><td>6 / 4</td><td>2</td><td>34</td><td>–</td><td>–</td><td>–</td><td>100</td><td>–</td></tr>
+            <tr><td>Wiesnhans60</td><td>3</td><td>2 / 1</td><td>6 / 4</td><td>2</td><td>25</td><td>–</td><td>40</td><td>15 %</td><td>125</td><td>–</td></tr>
+            <tr><td>Herminator9247</td><td>3</td><td>1 / 2</td><td>5 / 6</td><td>-1</td><td>31</td><td>–</td><td>63</td><td>7,9 %</td><td>125</td><td>–</td></tr>
+            <tr><td>Hase4</td><td>3</td><td>1 / 2</td><td>4 / 7</td><td>-3</td><td>38</td><td>–</td><td>–</td><td>–</td><td>114</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 3 – 05.04.2025</h2>
+      <p class="datum">Kriemhilden Palace · Best of 5 Legs · Datenbank: 6 passende Spiele</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 40,58<br>CO 3/27 (11,1%)<br>HS 95 · BL 23</td><td class="score">3 : 2<br><small>DB 20:58</small></td><td>AVG 39,42<br>CO 2/30 (6,7%)<br>HS 95 · BL 27</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 41,54<br>CO 3/14 (21,4%)<br>HS 100 · BL 32</td><td class="score">3 : 1<br><small>DB 19:50</small></td><td>AVG 34,51<br>CO 1/6 (16,7%)<br>HS 140 · BL 43</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 46,48<br>CO 3/11 (27,3%)<br>HS 140 · BL 23</td><td class="score">3 : 0<br><small>DB 20:29</small></td><td>AVG 34,7<br>CO 0/1 (0%)<br>HS 94 · BL –</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 37,54<br>CO 0/13 (0%)<br>HS 83 · BL –</td><td class="score">0 : 3<br><small>DB 20:13</small></td><td>AVG 41,37<br>CO 3/17 (17,6%)<br>HS 140 · BL 26</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 34,13<br>CO 3/39 (7,7%)<br>HS 140 · BL 29</td><td class="score">3 : 1<br><small>DB 21:27</small></td><td>AVG 30,84<br>CO 1/26 (3,8%)<br>HS 92 · BL 67</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 48,39<br>CO 3/13 (23,1%)<br>HS 140 · BL 25</td><td class="score">3 : 1<br><small>DB 21:53</small></td><td>AVG 45,39<br>CO 1/7 (14,3%)<br>HS 152 · BL 35</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Wiesnhans60</td><td>3</td><td>3 / 0</td><td>9 / 3</td><td>6</td><td>23</td><td>44,41</td><td>51</td><td>17,6 %</td><td>140</td><td>82</td></tr>
+            <tr><td>Herminator9247</td><td>3</td><td>2 / 1</td><td>7 / 4</td><td>3</td><td>26</td><td>42,75</td><td>38</td><td>18,4 %</td><td>152</td><td>50</td></tr>
+            <tr><td>Juju1337</td><td>3</td><td>1 / 2</td><td>4 / 7</td><td>-3</td><td>29</td><td>34,39</td><td>46</td><td>8,7 %</td><td>140</td><td>40</td></tr>
+            <tr><td>Hase4</td><td>3</td><td>0 / 3</td><td>3 / 9</td><td>-6</td><td>27</td><td>35,73</td><td>69</td><td>4,3 %</td><td>95</td><td>40</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 4 – 28.05.2025</h2>
+      <p class="datum">Low Ceiling Village · Best of 5 Legs · Kein passender Datenbankdatensatz</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 39,66<br>CO 1/11 (9,09%)<br>HS 83 · BL 30</td><td>1 : 3</td><td>AVG 37,72<br>CO 3/21 (14,29%)<br>HS 121 · BL 35</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 36,38<br>CO 3/16 (18,45%)<br>HS 98 · BL 35</td><td>3 : 1</td><td>AVG 36,26<br>CO 1/9 (11,11%)<br>HS 94 · BL 28</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 44,69<br>CO 3/13 (23,08%)<br>HS 120 · BL 27</td><td>3 : 1</td><td>AVG 39,48<br>CO 1/22 (4,55%)<br>HS 121 · BL 47</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 43,36<br>CO 3/17 (21,43%)<br>HS 121 · BL 24</td><td>3 : 0</td><td>AVG 39,27<br>CO 0/7 (0%)<br>HS 98 · BL –</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 40,43<br>CO 3/33 (9,09%)<br>HS 132 · BL 22</td><td>3 : 2</td><td>AVG 38,4<br>CO 2/29 (6,9%)<br>HS 153 · BL 30</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 46,87<br>CO 3/4 (75%)<br>HS 160 · BL 22</td><td>3 : 2</td><td>AVG 48,06<br>CO 2/12 (16,67%)<br>HS 100 · BL 28</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Hase4</td><td>3</td><td>2 / 1</td><td>8 / 4</td><td>4</td><td>30</td><td>–</td><td>67</td><td>11,9 %</td><td>153</td><td>–</td></tr>
+            <tr><td>Wiesnhans60</td><td>3</td><td>2 / 1</td><td>7 / 6</td><td>1</td><td>22</td><td>–</td><td>28</td><td>25 %</td><td>160</td><td>–</td></tr>
+            <tr><td>Herminator9247</td><td>3</td><td>1 / 2</td><td>5 / 7</td><td>-2</td><td>28</td><td>–</td><td>35</td><td>14,3 %</td><td>100</td><td>–</td></tr>
+            <tr><td>Juju1337</td><td>3</td><td>1 / 2</td><td>5 / 8</td><td>-3</td><td>22</td><td>–</td><td>64</td><td>7,8 %</td><td>132</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 5 – 25.06.2025</h2>
+      <p class="datum">Draft Beer Club · Best of 5 Legs · DB-Spiele vom 26.06.2025: 6 passend</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 33,18<br>CO 3/36 (8,3%)<br>HS 95 · BL 29</td><td class="score">3 : 1<br><small>DB 19:47</small></td><td>AVG 32,21<br>CO 1/43 (2,3%)<br>HS 103 · BL 58</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 33,67<br>CO 0/15 (0%)<br>HS 86 · BL –</td><td class="score">0 : 3<br><small>DB 20:07</small></td><td>AVG 39,21<br>CO 3/7 (42,9%)<br>HS 138 · BL 28</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 42,82<br>CO 3/26 (11,5%)<br>HS 135 · BL 26</td><td class="score">3 : 2<br><small>DB 20:32</small></td><td>AVG 36,26<br>CO 2/10 (20%)<br>HS 121 · BL 36</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 40,27<br>CO 3/33 (9,1%)<br>HS 95 · BL 31</td><td class="score">3 : 2<br><small>DB 21:03</small></td><td>AVG 38,37<br>CO 2/29 (6,9%)<br>HS 100 · BL 35</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 34,13<br>CO 3/21 (14,3%)<br>HS 121 · BL 36</td><td class="score">3 : 1<br><small>DB 22:07</small></td><td>AVG 33,33<br>CO 1/26 (3,8%)<br>HS 93 · BL 37</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 37,44<br>CO 3/25 (12%)<br>HS 100 · BL 29</td><td class="score">3 : 1<br><small>DB 21:32</small></td><td>AVG 37,69<br>CO 1/23 (4,3%)<br>HS 95 · BL 50</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Wiesnhans60</td><td>3</td><td>3 / 0</td><td>9 / 4</td><td>5</td><td>26</td><td>37,75</td><td>87</td><td>10,3 %</td><td>135</td><td>56</td></tr>
+            <tr><td>Juju1337</td><td>3</td><td>2 / 1</td><td>8 / 4</td><td>4</td><td>28</td><td>36,18</td><td>38</td><td>21,1 %</td><td>138</td><td>54</td></tr>
+            <tr><td>Hase4</td><td>3</td><td>1 / 2</td><td>5 / 8</td><td>-3</td><td>31</td><td>35,34</td><td>102</td><td>4,9 %</td><td>103</td><td>20</td></tr>
+            <tr><td>Herminator9247</td><td>3</td><td>0 / 3</td><td>3 / 9</td><td>-6</td><td>35</td><td>36,95</td><td>67</td><td>4,5 %</td><td>100</td><td>36</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 6 – 02.08.2025</h2>
+      <p class="datum">Agip Taverne · Best of 5 Legs · Kein passender Datenbankdatensatz</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 46,92<br>CO 1/14 (–)<br>HS 140 · BL 27</td><td>1 : 3</td><td>AVG 51,07<br>CO 3/12 (–)<br>HS 121 · BL 28</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 42,51<br>CO 3/24 (12,5%)<br>HS 140 · BL 27</td><td>3 : 1</td><td>AVG 39,51<br>CO 1/10 (10%)<br>HS 99 · BL 39</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 36,85<br>CO 2/28 (7,14%)<br>HS 140 · BL 28</td><td>2 : 3</td><td>AVG 34,33<br>CO 3/31 (9,68%)<br>HS 118 · BL 31</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 42,94<br>CO 3/8 (37,5%)<br>HS 108 · BL 32</td><td>3 : 0</td><td>AVG 42,12<br>CO 0 (0%)<br>HS 100 · BL –</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 41,52<br>CO – (–)<br>HS 100 · BL –</td><td>0 : 3</td><td>AVG 47,46<br>CO 3/17 (17,65%)<br>HS 133 · BL 31</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 40,93<br>CO – (–)<br>HS 105 · BL –</td><td>0 : 3</td><td>AVG 51,24<br>CO 3/8 (29,88%)<br>HS 135 · BL 26</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Hase4</td><td>3</td><td>3 / 0</td><td>9 / 1</td><td>8</td><td>28</td><td>–</td><td>37</td><td>24,3 %</td><td>133</td><td>–</td></tr>
+            <tr><td>Herminator9247</td><td>3</td><td>2 / 1</td><td>6 / 4</td><td>2</td><td>26</td><td>–</td><td>32</td><td>18,8 %</td><td>140</td><td>–</td></tr>
+            <tr><td>Juju1337</td><td>3</td><td>1 / 2</td><td>4 / 8</td><td>-4</td><td>31</td><td>–</td><td>–</td><td>–</td><td>118</td><td>–</td></tr>
+            <tr><td>Wiesnhans60</td><td>3</td><td>0 / 3</td><td>3 / 9</td><td>-6</td><td>27</td><td>–</td><td>–</td><td>–</td><td>140</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 7 – 12.09.2025</h2>
+      <p class="datum">Low Ceiling Village · Best of 5 Legs · Kein passender Datenbankdatensatz</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 40,22<br>CO 1/14 (7,69%)<br>HS 101 · BL 32</td><td>1 : 3</td><td>AVG 41,61<br>CO 3/13 (23,08%)<br>HS 99 · BL 35</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 34,22<br>CO 1/46 (2,17%)<br>HS 133 · BL 47</td><td>1 : 3</td><td>AVG 36,14<br>CO 3/36 (8,33%)<br>HS 100 · BL 35</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 35,23<br>CO 3/20 (15%)<br>HS 100 · BL 37</td><td>3 : 0</td><td>AVG 31,05<br>CO 0 (–)<br>HS 97 · BL –</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 31,32<br>CO 1/39 (2,56%)<br>HS 89 · BL 33</td><td>1 : 3</td><td>AVG 33,11<br>CO 3/32 (9,38%)<br>HS 100 · BL 29</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 31,21<br>CO 3/25 (12%)<br>HS 98 · BL 32</td><td>3 : 2</td><td>AVG 31,6<br>CO 2/45 (4,44%)<br>HS 133 · BL 29</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 44,86<br>CO 3/12 (25%)<br>HS 95 · BL 31</td><td>3 : 2</td><td>AVG 46,15<br>CO 2/7 (28,57%)<br>HS 140 · BL 26</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Wiesnhans60</td><td>3</td><td>2 / 1</td><td>7 / 5</td><td>2</td><td>31</td><td>–</td><td>46</td><td>15,2 %</td><td>101</td><td>–</td></tr>
+            <tr><td>Juju1337</td><td>3</td><td>2 / 1</td><td>6 / 6</td><td>0</td><td>32</td><td>–</td><td>61</td><td>9,8 %</td><td>100</td><td>–</td></tr>
+            <tr><td>Herminator9247</td><td>3</td><td>1 / 2</td><td>6 / 7</td><td>-1</td><td>26</td><td>–</td><td>85</td><td>7,1 %</td><td>140</td><td>–</td></tr>
+            <tr><td>Hase4</td><td>3</td><td>1 / 2</td><td>6 / 7</td><td>-1</td><td>29</td><td>–</td><td>97</td><td>6,2 %</td><td>133</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spieltag">
+      <h2>Spieltag 8 – 07.11.2025</h2>
+      <p class="datum">Draft Beer Club · Best of 5 Legs · Datenbank: 6 passende Spiele</p>
+      <table>
+        <thead><tr><th>Spieler 1</th><th>Statistik</th><th>Ergebnis</th><th>Statistik</th><th>Spieler 2</th></tr></thead>
+        <tbody>
+          <tr><td>Wiesnhans60</td><td>AVG 38,23<br>CO 2/29 (6,9%)<br>HS 140 · BL 41</td><td class="score">2 : 3<br><small>DB 19:55</small></td><td>AVG 39,75<br>CO 3/41 (7,3%)<br>HS 133 · BL 25</td><td>Hase4</td></tr>
+          <tr><td>Herminator9247</td><td>AVG 33,65<br>CO 3/33 (9,1%)<br>HS 100 · BL 32</td><td class="score">3 : 0<br><small>DB 20:18</small></td><td>AVG 32<br>CO 0/25 (0%)<br>HS 85 · BL –</td><td>Juju1337</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 48,1<br>CO 3/19 (15,8%)<br>HS 156 · BL 22</td><td class="score">3 : 2<br><small>DB 20:42</small></td><td>AVG 40,07<br>CO 2/13 (15,4%)<br>HS 140 · BL 35</td><td>Juju1337</td></tr>
+          <tr><td>Hase4</td><td>AVG 39,9<br>CO 3/26 (11,5%)<br>HS 112 · BL 25</td><td class="score">3 : 0<br><small>DB 21:02</small></td><td>AVG 37,58<br>CO 0/24 (0%)<br>HS 119 · BL –</td><td>Herminator9247</td></tr>
+          <tr><td>Juju1337</td><td>AVG 38,13<br>CO 1/15 (6,7%)<br>HS 100 · BL 46</td><td class="score">1 : 3<br><small>DB 21:27</small></td><td>AVG 41,58<br>CO 3/25 (12%)<br>HS 136 · BL 29</td><td>Hase4</td></tr>
+          <tr><td>Wiesnhans60</td><td>AVG 46,48<br>CO 3/7 (42,9%)<br>HS 97 · BL 29</td><td class="score">3 : 0<br><small>DB 21:44</small></td><td>AVG 43,69<br>CO 0/7 (0%)<br>HS 100 · BL –</td><td>Herminator9247</td></tr>
+        </tbody>
+      </table>
+      <h3>Spielerstatistik / Endstand</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spieler</th><th>Spiele</th><th>Siege / Niederlagen</th><th>Legs + / −</th><th>Leg-Diff.</th><th>Best Leg</th><th>3-Dart-Avg.</th><th>Doppelversuche</th><th>Doppelquote</th><th>Highscore</th><th>High Checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Hase4</td><td>3</td><td>3 / 0</td><td>9 / 3</td><td>6</td><td>25</td><td>40,38</td><td>92</td><td>9,8 %</td><td>136</td><td>68</td></tr>
+            <tr><td>Wiesnhans60</td><td>3</td><td>2 / 1</td><td>8 / 5</td><td>3</td><td>22</td><td>43,51</td><td>55</td><td>14,5 %</td><td>156</td><td>80</td></tr>
+            <tr><td>Herminator9247</td><td>3</td><td>1 / 2</td><td>3 / 6</td><td>-3</td><td>32</td><td>37,75</td><td>64</td><td>4,7 %</td><td>119</td><td>20</td></tr>
+            <tr><td>Juju1337</td><td>3</td><td>0 / 3</td><td>3 / 9</td><td>-6</td><td>35</td><td>36,88</td><td>53</td><td>5,7 %</td><td>140</td><td>16</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initDropdown } from "./dropdown.js";
+
+    fetch("nav.html")
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById("nav").innerHTML = html;
+        initDropdown();
+      });
+  </script>
+</body>
+</html>
