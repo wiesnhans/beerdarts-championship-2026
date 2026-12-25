@@ -88,6 +88,9 @@ const gameRows = q(`
     SUM(CASE WHEN gs.spielerId = l.siegerId THEN 1 ELSE 0 END) AS legsWon,
     COUNT(DISTINCT gs.legId) AS legsPlayed,
     SUM(auf.dartsOnDouble) AS doppelVersuche,
+    SUM(auf.scores100To139) AS scores100To139,
+    SUM(auf.scores140To179) AS scores140To179,
+    SUM(auf.scores180) AS scores180,
     MAX(auf.highscore) AS highscore,
     MAX(auf.highestcheckout) AS highestcheckout
   FROM xGameSpieler gs
@@ -99,6 +102,9 @@ const gameRows = q(`
       SELECT 
         entityId,
         SUM(dartsOnDouble) AS dartsOnDouble,
+        SUM(CASE WHEN score BETWEEN 100 AND 139 THEN 1 ELSE 0 END) AS scores100To139,
+        SUM(CASE WHEN score BETWEEN 140 AND 179 THEN 1 ELSE 0 END) AS scores140To179,
+        SUM(CASE WHEN score = 180 THEN 1 ELSE 0 END) AS scores180,
         MAX(score) AS highscore,
         MAX(CASE WHEN checkout = 1 THEN score ELSE 0 END) AS highestcheckout
       FROM AufnahmeMp
@@ -160,6 +166,7 @@ Object.values(gamesById).forEach(g => {
         name: p.name, spiele: 0, siege: 0, niederlagen: 0,
         legsPlus: 0, legsMinus: 0,
         totalScore: 0, totalDarts: 0, avg: 0,
+        scores100To139: 0, scores140To179: 0, scores180: 0,
         vorpunkte: 0, punkte: 0
       };
       const s = vorrundeStats[p.name];
@@ -176,6 +183,9 @@ Object.values(gamesById).forEach(g => {
       s.legsMinus  += (legsPlayed - legsWon);
       s.totalScore += p.totalScore || 0;
       s.totalDarts += p.totalDarts || 0;
+      s.scores100To139 += Number(p.scores100To139) || 0;
+      s.scores140To179 += Number(p.scores140To179) || 0;
+      s.scores180 += Number(p.scores180) || 0;
     });
   });
 
@@ -229,6 +239,7 @@ vorrundeArray.forEach((spieler, platz) => {
         name: p.name, spiele: 0, siege: 0, niederlagen: 0,
         legsPlus: 0, legsMinus: 0,
         totalScore: 0, totalDarts: 0, avg: 0,
+        scores100To139: 0, scores140To179: 0, scores180: 0,
         doppelSum: 0, doppelQuot: 0,
         checkoutMax: 0, highscoreMax: 0,
         punkte: 0, vorrundenSieg: 0, gesamtSieg: 0
@@ -240,6 +251,9 @@ vorrundeArray.forEach((spieler, platz) => {
       s.legsMinus  += (Number(p.legsPlayed) || 0) - (Number(p.legsWon) || 0);
       s.totalScore += p.totalScore || 0;
       s.totalDarts += p.totalDarts || 0;
+      s.scores100To139 += Number(p.scores100To139) || 0;
+      s.scores140To179 += Number(p.scores140To179) || 0;
+      s.scores180 += Number(p.scores180) || 0;
       s.doppelSum  += p.doppelVersuche || 0;
       s.checkoutMax  = Math.max(s.checkoutMax,  p.highestcheckout || 0);
       s.highscoreMax = Math.max(s.highscoreMax, p.highscore       || 0);
@@ -304,6 +318,9 @@ vorrundeArray.forEach((spieler, platz) => {
         <td>${p.legsMinus}</td>
         <td>${p.vorpunkte}</td>
         <td>${p.avg}</td>
+        <td>${p.scores100To139}</td>
+        <td>${p.scores140To179}</td>
+        <td>${p.scores180}</td>
       `;
       vorrundeTabelleBody.appendChild(tr);
     });
@@ -383,6 +400,9 @@ vorrundeArray.forEach((spieler, platz) => {
         <td>${p.doppelQuot}</td>
         <td>${p.checkoutMax}</td>
         <td>${p.highscoreMax}</td>
+        <td>${p.scores100To139}</td>
+        <td>${p.scores140To179}</td>
+        <td>${p.scores180}</td>
       `;
       gesamtBody.appendChild(tr);
     });

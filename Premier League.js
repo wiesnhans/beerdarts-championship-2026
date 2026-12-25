@@ -223,6 +223,12 @@ function getGamesForDate(db, date) {
       SUM(COALESCE(auf.dartsOnDouble, 0))
         AS doppelVersuche,
 
+      SUM(COALESCE(auf.score100To139Count, 0))
+        AS score100To139Count,
+
+      SUM(COALESCE(auf.score140To179Count, 0))
+        AS score140To179Count,
+
       SUM(COALESCE(auf.score180Count, 0))
         AS score180Count,
 
@@ -251,6 +257,10 @@ function getGamesForDate(db, date) {
       SELECT
         entityId,
         SUM(dartsOnDouble) AS dartsOnDouble,
+        SUM(CASE WHEN score BETWEEN 100 AND 139 THEN 1 ELSE 0 END)
+          AS score100To139Count,
+        SUM(CASE WHEN score BETWEEN 140 AND 179 THEN 1 ELSE 0 END)
+          AS score140To179Count,
         SUM(CASE WHEN score = 180 THEN 1 ELSE 0 END)
           AS score180Count,
         SUM(CASE WHEN score BETWEEN 171 AND 177 THEN 1 ELSE 0 END)
@@ -294,6 +304,12 @@ function getGamesForDate(db, date) {
     row.bestOfLegs = Number(row.bestOfLegs) || 0;
     row.legsWon = Number(row.legsWon) || 0;
     row.bestLeg = Number(row.bestLeg) || 0;
+    row.score100To139Count = row.score100To139Count === null
+      ? null
+      : Number(row.score100To139Count) || 0;
+    row.score140To179Count = row.score140To179Count === null
+      ? null
+      : Number(row.score140To179Count) || 0;
     row.score180Count = Number(row.score180Count) || 0;
     row.score171To177Count = Number(row.score171To177Count) || 0;
     row.highCheckoutCount = Number(row.highCheckoutCount) || 0;
@@ -498,7 +514,11 @@ function buildStats(games, spieltagNr) {
           highscore: 0,
           checkout: 0,
           doppelVersuche: 0,
-          doppelTreffer: 0
+          doppelTreffer: 0,
+          score100To139Count: 0,
+          score140To179Count: 0,
+          score180Count: 0,
+          scoreCountsAvailable: true
         });
       }
 
@@ -531,6 +551,18 @@ s.doppelTreffer += Number(player.legsWon) || 0;
       s.eventBonusPoints += getEventBonusPoints(player);
       s.highscore = Math.max(s.highscore, player.highscore);
       s.checkout = Math.max(s.checkout, player.highestcheckout);
+      const scoreCountsAvailable = [
+        player.score100To139Count,
+        player.score140To179Count,
+        player.score180Count
+      ].every(Number.isFinite);
+      s.scoreCountsAvailable =
+        s.scoreCountsAvailable && scoreCountsAvailable;
+      if (scoreCountsAvailable) {
+        s.score100To139Count += player.score100To139Count;
+        s.score140To179Count += player.score140To179Count;
+        s.score180Count += player.score180Count;
+      }
       
     }
   }
@@ -571,6 +603,7 @@ function renderStatsTable(games,spieltagNr) {
             <th>Doppelversuche</th>
 <th>Doppelquote</th>
             <th>Highscore</th><th>High Checkout</th>
+            <th>100+</th><th>140+</th><th>180</th>
           </tr>
         </thead>
         <tbody>
@@ -590,6 +623,9 @@ function renderStatsTable(games,spieltagNr) {
 <td>${s.doppelQuote.toFixed(1)} %</td>
               <td>${s.highscore}</td>
               <td>${s.checkout}</td>
+              <td>${s.scoreCountsAvailable ? s.score100To139Count : "–"}</td>
+              <td>${s.scoreCountsAvailable ? s.score140To179Count : "–"}</td>
+              <td>${s.scoreCountsAvailable ? s.score180Count : "–"}</td>
             </tr>
           `).join("")}
         </tbody>
@@ -671,6 +707,8 @@ function getCsvFallbackGames(spieltagNr, date) {
       highscore: stats.highscores[statsIndex],
       highestcheckout: stats.checkouts[statsIndex],
       bestLeg: stats.bestLegs[statsIndex],
+      score100To139Count: null,
+      score140To179Count: null,
       score180Count: 0,
       score171To177Count: 0,
       highCheckoutCount: 0,
@@ -732,7 +770,11 @@ function renderFinalTable(matchdays) {
           doppelTreffer: 0,
           highscore: 0,
           checkout: 0,
-          bestLeg: 0
+          bestLeg: 0,
+          score100To139Count: 0,
+          score140To179Count: 0,
+          score180Count: 0,
+          scoreCountsAvailable: true
         });
       }
 
@@ -750,6 +792,13 @@ function renderFinalTable(matchdays) {
       seasonPlayer.doppelTreffer += player.doppelTreffer;
       seasonPlayer.highscore = Math.max(seasonPlayer.highscore, player.highscore);
       seasonPlayer.checkout = Math.max(seasonPlayer.checkout, player.checkout);
+      seasonPlayer.scoreCountsAvailable =
+        seasonPlayer.scoreCountsAvailable && player.scoreCountsAvailable;
+      if (player.scoreCountsAvailable) {
+        seasonPlayer.score100To139Count += player.score100To139Count;
+        seasonPlayer.score140To179Count += player.score140To179Count;
+        seasonPlayer.score180Count += player.score180Count;
+      }
       if (player.bestLeg > 0 &&
           (!seasonPlayer.bestLeg || player.bestLeg < seasonPlayer.bestLeg)) {
         seasonPlayer.bestLeg = player.bestLeg;
@@ -774,7 +823,7 @@ function renderFinalTable(matchdays) {
     .filter(({ config }) => config.sourceLabel === "CSV")
     .map(({ config }) => config.nr);
   const missingBonusNote = csvDays.length
-    ? `Punkte vorläufig: Event-Boni für Spieltag ${csvDays.join(" und ")} sind mangels Einzeldaten nicht enthalten.`
+    ? `Punkte vorläufig: Event-Boni für Spieltag ${csvDays.join(" und ")} sind mangels Einzeldaten nicht enthalten. 100+/140+/180-Gesamtsummen sind wegen fehlender Wurfdaten an diesen Spieltagen nicht ausgewiesen.`
     : "";
 
   return `
@@ -790,6 +839,7 @@ function renderFinalTable(matchdays) {
               <th>AVG</th><th>Legs +</th><th>Legs −</th>
               <th>Doppelquote</th><th>High Checkout</th>
               <th>Highscore</th><th>Best Leg</th>
+              <th>100+</th><th>140+</th><th>180</th>
             </tr>
           </thead>
           <tbody>
@@ -805,6 +855,9 @@ function renderFinalTable(matchdays) {
                 <td>${player.checkout}</td>
                 <td>${player.highscore}</td>
                 <td>${player.bestLeg || "–"}</td>
+                <td>${player.scoreCountsAvailable ? player.score100To139Count : "–"}</td>
+                <td>${player.scoreCountsAvailable ? player.score140To179Count : "–"}</td>
+                <td>${player.scoreCountsAvailable ? player.score180Count : "–"}</td>
               </tr>
             `).join("")}
           </tbody>

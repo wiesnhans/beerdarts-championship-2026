@@ -269,6 +269,18 @@ th {
   letter-spacing: 0.5px;
 }
 
+#gesamtstand .nmdt-legs {
+  min-width: 92px;
+  white-space: nowrap;
+}
+
+#gesamtstand .nmdt-wins-losses,
+#gesamtstand ~ .spieltag h3 + .table-wrap th:nth-child(4),
+#gesamtstand ~ .spieltag h3 + .table-wrap td:nth-child(4) {
+  min-width: 56px;
+  white-space: nowrap;
+}
+
 td {
   color: var(--text-light);
 }
