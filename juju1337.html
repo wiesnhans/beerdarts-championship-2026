@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beerdarts Championship – Spieltag 1</title>
+  <title>Spielerprofil – Juju1337</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-profile-player="Juju1337">
 
 <div id="nav"></div>
 
@@ -17,44 +17,53 @@ fetch("nav.html")
 </script>
 
 <main>
-<img src="pics\juju1337.png" alt="Profilbild" class="profile-pic">
+  <img src="pics/juju1337.png" alt="Profilbild von Juju1337" class="profile-pic">
+  <h1>Juju1337</h1>
 
-  <!-- Steckbrief -->
-  <dl class="steckbrief">
-    
-    <dt>Spitzname:</dt>
-    <dd>Juju1337</dd>
+  <div class="profile-cards">
+    <section class="profile-card">
+      <h2>Profil</h2>
+      <dl class="profile-details">
+        <dt>Spitzname</dt><dd>Juju1337</dd>
+        <dt>Alter</dt><dd>42</dd>
+        <dt>Darts</dt><dd>–</dd>
+        <dt>Einlaufmusik</dt><dd>Irgendwas von Hämatom</dd>
+        <dt>Aktiv seit</dt><dd>2022</dd>
+      </dl>
+    </section>
 
-    <dt>Alter:</dt>
-    <dd>42</dd>
+    <section class="profile-card">
+      <h2>Statistiken</h2>
+      <dl class="profile-details">
+        <dt>Höchster Score</dt><dd data-profile-stat="highscore">Wird geladen …</dd>
+        <dt>Höchster Average</dt><dd data-profile-stat="average">Wird geladen …</dd>
+        <dt>Best Leg</dt><dd data-profile-stat="bestLeg">Wird geladen …</dd>
+        <dt>Höchstes Checkout</dt><dd data-profile-stat="highestCheckout">Wird geladen …</dd>
+        <dt>100+</dt><dd data-profile-stat="scores100To139">Wird geladen …</dd>
+        <dt>140+</dt><dd data-profile-stat="scores140To179">Wird geladen …</dd>
+        <dt>180</dt><dd data-profile-stat="scores180">Wird geladen …</dd>
+      </dl>
+      <p class="datum" id="profileStatsStatus" role="status" aria-live="polite" hidden></p>
+    </section>
 
-    <dt>Darts:</dt>
-    <dd></dd>
+    <section class="profile-card">
+      <h2>Turnierplatzierungen</h2>
+      <dl class="profile-details">
+        <dt>Grand Slam</dt><dd>3. Platz</dd>
+        <dt>Premier League</dt><dd>3. Platz</dd>
+        <dt>Championship</dt><dd>2. Platz</dd>
+        <dt>NMDT 24/25</dt><dd>4. Platz</dd>
+        <dt>Beerdarts CH 2026</dt><dd><em id="currentChPlacement">Wird geladen …</em></dd>
+      </dl>
 
-    <dt>Einlaufmusik:</dt>
-    <dd>Irgendwas von Hämatom</dd>
-
-    <dt>Aktiv seit:</dt>
-    <dd>2022</dd>
-
-    <dt>Höchster Score:</dt>
-    <dd>164</dd>
-
-    <dt>Höchster Average:</dt>
-    <dd>xx,xx</dd>
-    <dt>Erfolge:</dt>
-    <dd></dd>
-
-  </dl>
-
-
-
+      <h2>Head-to-Head</h2>
+      <dl class="profile-details" id="headToHeadStats" aria-live="polite"></dl>
+    </section>
+  </div>
 </main>
 
-
-
-
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script type="module" src="player-profile.js"></script>
 
 </body>
 </html>

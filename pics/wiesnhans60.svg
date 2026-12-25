@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16213e"/>
+      <stop offset="1" stop-color="#351e2a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff6b35"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="url(#background)"/>
+  <circle cx="100" cy="100" r="75" fill="#151521" stroke="url(#gold)" stroke-width="5"/>
+  <circle cx="100" cy="100" r="59" fill="none" stroke="#f4efe8" stroke-width="2" opacity=".85"/>
+  <circle cx="100" cy="100" r="43" fill="none" stroke="#ff6b35" stroke-width="7"/>
+  <circle cx="100" cy="100" r="27" fill="none" stroke="#f4efe8" stroke-width="2" opacity=".85"/>
+  <circle cx="100" cy="100" r="12" fill="#ff6b35"/>
+  <path d="M47 153 141 50l9 9-94 103z" fill="url(#gold)"/>
+  <path d="m137 45 18-12-5 23z" fill="#f4efe8"/>
+  <text x="100" y="187" fill="#f4efe8" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">WIESNHANS</text>
+</svg>
