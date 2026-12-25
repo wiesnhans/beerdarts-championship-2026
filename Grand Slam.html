@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grand Slam 2022/23</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
   <div id="nav"></div>
@@ -239,7 +239,7 @@
   <script type="module">
     import { initDropdown } from "./dropdown.js";
 
-    fetch("nav.html")
+    fetch("nav.html", { cache: "no-store" })
       .then(response => response.text())
       .then(html => {
         document.getElementById("nav").innerHTML = html;

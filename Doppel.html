@@ -4,18 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beerdarts Championship – Doppel</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   
 </head>
 <body>
 
 <div id="nav"></div>
-
-<script>
-fetch("nav.html")
-  .then(r => r.text())
-  .then(html => document.getElementById("nav").innerHTML = html);
-</script>
 
 <main>
 
@@ -121,7 +115,7 @@ fetch("nav.html")
 <script type="module">
 import { initDropdown } from './dropdown.js';
 
-fetch("nav.html")
+fetch("nav.html", { cache: "no-store" })
   .then(r => r.text())
   .then(html => {
     document.getElementById("nav").innerHTML = html;

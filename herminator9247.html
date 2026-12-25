@@ -4,16 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spielerprofil – Herminator9247</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-profile-player="Herminator9247">
 
 <div id="nav"></div>
 
-<script>
-fetch("nav.html")
-  .then(r => r.text())
-  .then(html => document.getElementById("nav").innerHTML = html);
+<script type="module">
+import { initDropdown } from "./dropdown.js";
+
+fetch("nav.html", { cache: "no-store" })
+  .then(response => response.text())
+  .then(html => {
+    const nav = document.getElementById("nav");
+    nav.innerHTML = html;
+    initDropdown(nav);
+  });
 </script>
 
 <main>

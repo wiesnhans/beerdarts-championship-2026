@@ -1,31 +1,40 @@
 <nav>
   <a href="index.html">Tabelle</a>
-  <a href="Spieltag1.html">Spieltag 1</a>
-  <a href="Spieltag2.html">Spieltag 2</a>
-  <a href="Spieltag3.html">Spieltag 3</a>
-  <a href="Spieltag4.html">Spieltag 4</a>
-  <a href="Spieltag5.html">Spieltag 5</a>
-  <a href="Spieltag6.html">Spieltag 6</a>
-  <a href="Spieltag7.html">Spieltag 7</a>
-  <a href="Spieltag8.html">Spieltag 8</a>
-  <a href="Doppel.html">Doppel</a>
-  <a href="sonderspieltag.html">Sonderspieltag</a>
-
-  <!-- Dropdown für Archiv -->
   <div class="dropdown">
-    <a class="dropbtn">Archiv ▼</a>
-    <div class="dropdown-content">
+    <button class="dropbtn" type="button" aria-expanded="false" aria-controls="matchday-menu">
+      Spieltage <span aria-hidden="true">▼</span>
+    </button>
+    <div class="dropdown-content" id="matchday-menu" hidden>
+      <a href="Spieltag1.html">Spieltag 1</a>
+      <a href="Spieltag2.html">Spieltag 2</a>
+      <a href="Spieltag3.html">Spieltag 3</a>
+      <a href="Spieltag4.html">Spieltag 4</a>
+      <a href="Spieltag5.html">Spieltag 5</a>
+      <a href="Spieltag6.html">Spieltag 6</a>
+      <a href="Spieltag7.html">Spieltag 7</a>
+      <a href="Spieltag8.html">Spieltag 8</a>
+      <a href="sonderspieltag.html">Sonderspieltag</a>
+    </div>
+  </div>
+  <a href="Doppel.html">Doppel</a>
+
+  <div class="dropdown">
+    <button class="dropbtn" type="button" aria-expanded="false" aria-controls="archive-menu">
+      Archiv <span aria-hidden="true">▼</span>
+    </button>
+    <div class="dropdown-content" id="archive-menu" hidden>
       <a href="Premier League Darts 2023.html">Premier League 2023</a>
       <a href="Championship 2023.html">Championship Darts 2023</a>
       <a href="NMDT 24_25.html">Northern Munich Darts Tournament 24/25</a>
       <a href="Grand Slam.html">Grand Slam 2022/23</a>
     </div>
   </div>
-  
-  <!-- Dropdown für Spieler -->
+
   <div class="dropdown">
-    <a class="dropbtn">Spieler ▼</a>
-    <div class="dropdown-content">
+    <button class="dropbtn" type="button" aria-expanded="false" aria-controls="player-menu">
+      Spieler <span aria-hidden="true">▼</span>
+    </button>
+    <div class="dropdown-content" id="player-menu" hidden>
       <a href="hase4.html">Hase4</a>
       <a href="juju1337.html">JuJu1337</a>
       <a href="wiesnhans60.html">Wiesnhans60</a>

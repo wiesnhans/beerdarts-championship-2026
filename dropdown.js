@@ -1,17 +1,47 @@
-export function initDropdown() {
-  const dropdown = document.querySelector(".dropdown .dropbtn");
-  const content = document.querySelector(".dropdown .dropdown-content");
+export function initDropdown(root = document.getElementById("nav") || document) {
+  const menus = Array.from(root.querySelectorAll(".dropdown")).map(dropdown => {
+    const button = dropdown.querySelector(".dropbtn");
+    const content = dropdown.querySelector(".dropdown-content");
+    if (!button || !content) {
+      throw new Error("Dropdown benötigt einen Button und einen Menübereich.");
+    }
 
-  if (!dropdown) return; // falls noch nicht da
-
-  dropdown.addEventListener("click", function(e) {
-    e.preventDefault();
-    content.style.display = content.style.display === "block" ? "none" : "block";
+    return { dropdown, button, content };
   });
 
-  document.addEventListener("click", function(e) {
-    if (!dropdown.contains(e.target) && !content.contains(e.target)) {
-      content.style.display = "none";
-    }
+  const closeAll = () => {
+    menus.forEach(({ dropdown, button, content }) => {
+      dropdown.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+      content.hidden = true;
+    });
+  };
+
+  menus.forEach(({ dropdown, button, content }) => {
+    button.addEventListener("click", () => {
+      const shouldOpen = !dropdown.classList.contains("open");
+      closeAll();
+      if (shouldOpen) {
+        dropdown.classList.add("open");
+        button.setAttribute("aria-expanded", "true");
+        content.hidden = false;
+      }
+    });
+
+    content.addEventListener("click", event => {
+      if (event.target.closest("a")) closeAll();
+    });
+  });
+
+  document.addEventListener("click", event => {
+    if (!root.contains(event.target)) closeAll();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const openMenu = menus.find(({ dropdown }) => dropdown.classList.contains("open"));
+    if (!openMenu) return;
+    closeAll();
+    openMenu.button.focus();
   });
 }

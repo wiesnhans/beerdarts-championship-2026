@@ -4,18 +4,12 @@
   <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beerdarts Championship – Spieltag 2</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
 </head>
 <body>
 
 <div id="nav"></div>
-
-<script>
-fetch("nav.html")
-  .then(r => r.text())
-  .then(html => document.getElementById("nav").innerHTML = html);
-</script>
 
 <main>
   <h1>Spieltag 2</h1>
@@ -84,7 +78,7 @@ fetch("nav.html")
 <script type="module">
 import { initDropdown } from './dropdown.js';
 
-fetch("nav.html")
+fetch("nav.html", { cache: "no-store" })
   .then(r => r.text())
   .then(html => {
     document.getElementById("nav").innerHTML = html;
